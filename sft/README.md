@@ -102,7 +102,7 @@ python3 sft/scripts/prepare_action_dataset.py \
 | Dataset | Contents | Hugging Face | ModelScope |
 | :--- | :--- | :--- | :--- |
 | **Fast-RUA-SFT-Action** | 33,932 train + 255 val concise simulation decision turns (LIBERO/LIBERO-PRO, RoboCasa, RoboTwin 2.0, RoboDojo) | [Haodong082399/Fast-RUA-SFT-Action](https://huggingface.co/datasets/Haodong082399/Fast-RUA-SFT-Action) | [haodong123/Fast-RUA-SFT-Action](https://www.modelscope.cn/datasets/haodong123/Fast-RUA-SFT-Action) |
-| **Fast-RUA-SFT-Action-Reasoning** | 26,370 train + 284 val simulation decision turns, with concise pre-tool-call reasoning in 55.8% of training turns | [zhide730/Fast-RUA-SFT-Action-Reasoning](https://huggingface.co/datasets/zhide730/Fast-RUA-SFT-Action-Reasoning) | [zhide730/Fast-RUA-SFT-Action-Reasoning](https://www.modelscope.cn/datasets/zhide730/Fast-RUA-SFT-Action-Reasoning) |
+| **Fast-RUA-SFT-Action-Reasoning** | 25,860 train + 284 val simulation decision turns, with concise pre-tool-call reasoning in 55.6% of training turns | [zhide730/Fast-RUA-SFT-Action-Reasoning](https://huggingface.co/datasets/zhide730/Fast-RUA-SFT-Action-Reasoning) | [zhide730/Fast-RUA-SFT-Action-Reasoning](https://www.modelscope.cn/datasets/zhide730/Fast-RUA-SFT-Action-Reasoning) |
 | **Fast-RUA-SFT-VQA** | 100,722 thinking-mode VQA teacher turns (`<= 8,192` answer tokens) from FineVision & LLaVA-OneVision-1.5 for 50:50 co-training | [Haodong082399/Fast-RUA-SFT-VQA](https://huggingface.co/datasets/Haodong082399/Fast-RUA-SFT-VQA) | [haodong123/Fast-RUA-SFT-VQA](https://www.modelscope.cn/datasets/haodong123/Fast-RUA-SFT-VQA) |
 
 ```bash

@@ -14,6 +14,7 @@ Official repository for **["Fast-RUA: Post-Training a Real-Time Robot-Use Agent"
 
 ## News
 
+- **[2026-12-13]** We updated **Fast-RUA-SFT-Action-Reasoning** with improved data quality. Available on [Hugging Face](https://huggingface.co/datasets/zhide730/Fast-RUA-SFT-Action-Reasoning) and [ModelScope](https://www.modelscope.cn/datasets/zhide730/Fast-RUA-SFT-Action-Reasoning).
 - **[2026-12-11]** We added a [guide for integrating new robot hardware with Fast-RUA](docs/real_robot_adaptation.md), covering single- and dual-arm setups, camera calibration, and a staged workflow for building adapters with coding agents and validating them on your own hardware.
 
 <!--
