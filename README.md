@@ -40,6 +40,13 @@ Official repository for **["Fast-RUA: Post-Training a Real-Time Robot-Use Agent"
 > - **[General VQA data](#datasets):** General-purpose VQA data for co-training.
 > - **[SFT](sft/) + [RL](rl/) code:** The complete supervised fine-tuning and online reinforcement learning codebase.
 > - **[Model checkpoints](#model-checkpoints):** SFT checkpoints at multiple model sizes, plus RL and real-robot checkpoints.
+>
+> **Recommended Minimum Computational Resources:**
+>
+> - **Inference:** RTX 4090 / 5090.
+> - **Post-training:**
+>   - **Qwen 4B / 9B models:** 2–4 nodes A100 GPUs.
+>   - **Qwen 27B models:** 2–4 nodes H100 GPUs.
 
 **TL;DR — Method & Results:** Built on **Qwen3.8-27B**, Fast-RUA combines **3D perception**, **SFT on concise expert traces**, and **simulation RL** to enable **sub-second tool calls**, **efficient post-training**, and **zero-shot transfer** to unseen simulation tasks and long-horizon real-world tasks.
 
