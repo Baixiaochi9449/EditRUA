@@ -38,7 +38,7 @@ Official repository for **["Fast-RUA: Post-Training a Real-Time Robot-Use Agent"
 >
 > - **[GPT teacher trajectories](#datasets):** All GPT-generated teacher trajectories used for training.
 > - **[General VQA data](#datasets):** General-purpose VQA data for co-training.
-> - **[Harness](harness/):** A unified harness with code-as-action support and 3D perception tools.
+> - **[Harness](harness/):** A unified harness with code-as-action and 3D perception tools.
 > - **[SFT](sft/) + [RL](rl/) code:** The complete supervised fine-tuning and online reinforcement learning codebase.
 > - **[Model checkpoints](#model-checkpoints):** SFT checkpoints at multiple model sizes, plus RL and real-robot checkpoints.
 >
