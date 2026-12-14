@@ -29,15 +29,22 @@ Official repository for **["Fast-RUA: Post-Training a Real-Time Robot-Use Agent"
 
 ## Overview
 
-We introduce **Fast-RUA**, a locally deployable robot-use agent built on an open-source Qwen model (**Qwen3.8-27B**).
-Fast-RUA combines dedicated **3D perception tools**, **supervised fine-tuning on concise expert traces**, and **reinforcement learning in simulation** to make robot-use decisions in real time.
+> [!IMPORTANT]
+> **🤖 TL;DR — Build Your Own RUA**
+>
+> Fast-RUA is a **fully open-source pipeline** that helps you build your own robot-use agent (RUA), **deploy it locally**, and **run it in real time!**
+>
+> **What this repo contains:**
+>
+> - **[GPT teacher trajectories](#datasets):** All GPT-generated teacher trajectories used for training.
+> - **[General VQA data](#datasets):** General-purpose VQA data for co-training.
+> - **[SFT](sft/) + [RL](rl/) code:** The complete supervised fine-tuning and online reinforcement learning codebase.
+> - **[Model checkpoints](#model-checkpoints):** SFT checkpoints at multiple model sizes, plus RL and real-robot checkpoints.
 
-- **Real-time decisions.** The agent produces tool calls in less than one second.
-- **Efficient post-training.** The LIBERO training curve reaches **88.76%** success after **30 RL updates in about 10 hours**.
-- **Zero-shot transfer.** On held-out RoboLab tasks, LIBERO RL improves success from **42.1% after SFT to 50.8%**. Fast-RUA also transfers zero-shot to long-horizon, real-world tasks.
+**TL;DR — Method & Results:** Built on **Qwen3.8-27B**, Fast-RUA combines **3D perception**, **SFT on concise expert traces**, and **simulation RL** to enable **sub-second tool calls**, **efficient post-training**, and **zero-shot transfer** to unseen simulation tasks and long-horizon real-world tasks.
 
 <p align="center">
-  <a href="https://roboterax.github.io/Fast-RUA/assets/paper/fast-rua-overview.webp"><img src="https://roboterax.github.io/Fast-RUA/assets/paper/fast-rua-overview.webp" alt="Fast-RUA overview: simulation post-training, efficient robot-use decisions, and transfer to a physical robot." width="100%"></a>
+  <a href="https://roboterax.github.io/Fast-RUA/assets/paper/fast-rua-overview.webp"><img src="https://roboterax.github.io/Fast-RUA/assets/paper/fast-rua-overview.webp" alt="Fast-RUA overview: simulation post-training, efficient robot-use decisions, and transfer to a physical robot." width="75%"></a>
 </p>
 
 See the [project page](https://roboterax.github.io/Fast-RUA/) for the method, experiments, and robot demonstrations.
