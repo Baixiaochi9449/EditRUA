@@ -8,7 +8,7 @@ Official repository for **["Fast-RUA: Post-Training a Real-Time Robot-Use Agent"
 <a href="https://roboterax.github.io/Fast-RUA/"><img src="assets/badges/project-page.svg" height="22" alt="Project Page" /></a>
 <a href="https://huggingface.co/collections/Haodong082399/fast-rua-6b13c0b0edd1cd05b2ad2935"><img src="assets/badges/huggingface.svg" height="22" alt="Hugging Face" /></a>
 <a href="https://www.modelscope.cn/collections/haodong123/Fast-RUA"><img src="assets/badges/modelscope.svg" height="22" alt="ModelScope" /></a>
-<a href="https://roboterax.github.io/Fast-RUA/join/#group-3"><img src="assets/badges/wechat.svg" height="22" alt="Join Fast-RUA WeChat Group 3" /></a>
+<a href="https://roboterax.github.io/Fast-RUA/join/?v=f6ad47c1#group-3"><img src="assets/badges/wechat.svg" height="22" alt="Join Fast-RUA WeChat Group 3" /></a>
 
 </div>
 
