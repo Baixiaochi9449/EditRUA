@@ -8,7 +8,7 @@ Official repository for **["Fast-RUA: Post-Training a Real-Time Robot-Use Agent"
 <a href="https://roboterax.github.io/Fast-RUA/"><img src="assets/badges/project-page.svg" height="22" alt="Project Page" /></a>
 <a href="https://huggingface.co/collections/Haodong082399/fast-rua-6b13c0b0edd1cd05b2ad2935"><img src="assets/badges/huggingface.svg" height="22" alt="Hugging Face" /></a>
 <a href="https://www.modelscope.cn/collections/haodong123/Fast-RUA"><img src="assets/badges/modelscope.svg" height="22" alt="ModelScope" /></a>
-<a href="https://roboterax.github.io/Fast-RUA/join/"><img src="assets/badges/wechat.svg" height="22" alt="Fast-RUA WeChat groups" /></a>
+<a href="https://roboterax.github.io/Fast-RUA/join/#group-3"><img src="assets/badges/wechat.svg" height="22" alt="Join Fast-RUA WeChat Group 3" /></a>
 
 </div>
 
@@ -243,13 +243,16 @@ Fast-RUA/
 
 ## Community
 
-[Fast-RUA WeChat groups · 微信交流群](https://roboterax.github.io/Fast-RUA/join/)
+[Fast-RUA WeChat groups · 微信交流群](https://roboterax.github.io/Fast-RUA/join/#group-3)
 
-Scan to join **Group 2（二群）**. **Group 1（一群）** is invitation-only（仅限群成员邀请）.
+Scan to join **Group 3**. **Groups 1 and 2** each have over 200 members, so you need an invitation from a current member to join.
+
+请扫码加入**三群**。**一群和二群**均已超过 200 人，只能由群成员邀请加入。
 
 <p>
-  <a href="https://roboterax.github.io/Fast-RUA/join/#group-2"><img src="https://roboterax.github.io/Fast-RUA/join/group.jpg?v=aacf0ec3" alt="Fast-RUA 交流群 2 · Scan to join Group 2" width="300"></a>
-  <a href="https://roboterax.github.io/Fast-RUA/join/#group-1"><img src="https://roboterax.github.io/Fast-RUA/join/group-1.jpg?v=1cd5161a" alt="Fast-RUA 交流群（一群）· Group 1 is invitation-only" width="300"></a>
+  <a href="https://roboterax.github.io/Fast-RUA/join/#group-3"><img src="https://roboterax.github.io/Fast-RUA/join/group-3.jpg?v=f6ad47c1" alt="Fast-RUA 交流群（三群）· Scan to join Group 3" width="220"></a>
+  <a href="https://roboterax.github.io/Fast-RUA/join/#group-2"><img src="https://roboterax.github.io/Fast-RUA/join/group.jpg?v=aacf0ec3" alt="Fast-RUA 交流群（二群）· Group 2 is invitation-only" width="220"></a>
+  <a href="https://roboterax.github.io/Fast-RUA/join/#group-1"><img src="https://roboterax.github.io/Fast-RUA/join/group-1.jpg?v=1cd5161a" alt="Fast-RUA 交流群（一群）· Group 1 is invitation-only" width="220"></a>
 </p>
 
 ## Acknowledgements & License
