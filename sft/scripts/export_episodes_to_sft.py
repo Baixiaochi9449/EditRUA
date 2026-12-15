@@ -3,24 +3,24 @@
 into Fast-RUA SFT JSONL format (`train.jsonl`, `val.jsonl`, `images/`).
 
 Reads standard episode records (`result.json`, `transcript.json`, `pictures/`, optional
-`cells.jsonl`) produced by `rua_harness.benches.run`, `harness/scripts/collect_libero.py`,
+`cells.jsonl` and `events.jsonl`) produced by `rua_harness.benches.run`, `harness/scripts/collect_libero.py`,
 `harness/scripts/collect_robodojo.py`, or `harness/scripts/bench_batch.sh`.
 
 For each successful episode, emits one non-thinking SFT decision row per valid `python`
 tool-call turn, with deduplicated relative image paths (`images/<sha256>.<ext>`),
 clean tool-call IDs (`call_0001`, ...), and episode-disjoint train/val splitting.
 """
+
 from __future__ import annotations
 
 import argparse
 import ast
-from collections import Counter
 import copy
 import hashlib
 import json
-from pathlib import Path
 import random
-
+from collections import Counter, defaultdict
+from pathlib import Path
 
 PYTHON_TOOL_SCHEMA = [
     {
@@ -28,8 +28,7 @@ PYTHON_TOOL_SCHEMA = [
         "function": {
             "name": "python",
             "description": (
-                "Run a Python cell in the persistent robot session where `robot`, "
-                "`np`, and `math` are defined."
+                "Run a Python cell in the persistent robot session where `robot`, `np`, and `math` are defined."
             ),
             "parameters": {
                 "type": "object",
@@ -102,12 +101,59 @@ def _apply_image_window(messages: list[dict], images_max: int, images_low: int, 
     return out
 
 
+def _dropped_pictures(ep_dir: Path, turns: int) -> dict[str, tuple[int, Path]]:
+    """Map final transcript placeholders to the last reply that saw the picture and its file."""
+    events = ep_dir / "events.jsonl"
+    if not events.is_file():
+        return {}
+
+    # Episode trims before asking the model. Count all replies, including turns skipped by SFT.
+    replied = 0
+    last_seen = {}
+    with events.open("rb") as lines:
+        for line in lines:
+            if not line.strip():
+                continue
+            try:
+                event = json.loads(line)
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                return {}
+            if not isinstance(event, dict):
+                return {}
+            if event.get("kind") == "reply":
+                replied += 1
+                if event.get("turn") != replied:
+                    return {}
+            elif event.get("kind") == "pictures_dropped":
+                numbers = event.get("numbers")
+                if not isinstance(numbers, list) or not all(type(n) is int for n in numbers):
+                    return {}
+                for number in numbers:
+                    last_seen.setdefault(number, replied)
+    if not last_seen or replied != turns:
+        return {}
+
+    # Records.picture names files NNN_kind.jpg. Never guess between matches.
+    files = defaultdict(list)
+    for path in (ep_dir / "pictures").glob("*_*.jpg"):
+        files[path.name.partition("_")[0]].append(path)
+    dropped = {}
+    for number, turn in last_seen.items():
+        matches = files[f"{number:03d}"]
+        if len(matches) == 1 and matches[0].is_file():
+            text = f"[picture {number} removed to keep the conversation small; call look() again for a current one]"
+            dropped[text] = (turn, matches[0])
+    return dropped
+
+
 def _convert_prefix(
     raw_messages: list[dict],
     ep_dir: Path,
     store: ImageStore,
     images_max: int,
     images_low: int,
+    turn: int,
+    dropped: dict[str, tuple[int, Path]],
 ) -> tuple[list[dict], list[str]]:
     """Convert raw RuaHarness transcript prefix ending in an assistant turn to SFT format."""
     call_map: dict[str, str] = {}
@@ -132,7 +178,13 @@ def _convert_prefix(
                     continue
                 kind = item.get("type")
                 if kind == "text":
-                    parts.append({"type": "text", "text": str(item.get("text", ""))})
+                    text = str(item.get("text", ""))
+                    # Conversation.user puts free text first, then caption and picture pairs.
+                    picture = dropped.get(text) if role == "user" and parts else None
+                    if picture and turn <= picture[0]:
+                        parts.append({"type": "image", "image": store.add_file(picture[1])})
+                    else:
+                        parts.append({"type": "text", "text": text})
                 elif kind == "picture":
                     pic_rel = item.get("file")
                     if not pic_rel:
@@ -237,6 +289,7 @@ def export_episode(
     ep_id = f"{bench}/{task}/ep{ep_index:05d}"
 
     assistant_indices = [i for i, m in enumerate(transcript) if m.get("role") == "assistant"]
+    dropped = _dropped_pictures(ep_dir, len(assistant_indices))
     rows: list[dict] = []
     for turn_idx, msg_idx in enumerate(assistant_indices):
         target = transcript[msg_idx]
@@ -275,7 +328,7 @@ def export_episode(
         prefix = transcript[: msg_idx + 1]
         try:
             messages, ordered_images = _convert_prefix(
-                prefix, ep_dir, store, images_max=images_max, images_low=images_low
+                prefix, ep_dir, store, images_max=images_max, images_low=images_low, turn=turn_num, dropped=dropped
             )
         except Exception:
             stats["skipped_convert_error"] += 1
@@ -357,7 +410,9 @@ def main() -> None:
     rng = random.Random(args.seed)
     order = list(range(len(episodes_rows)))
     rng.shuffle(order)
-    val_n = 0 if len(episodes_rows) < 2 or args.val_ratio <= 0 else max(1, int(round(len(episodes_rows) * args.val_ratio)))
+    val_n = (
+        0 if len(episodes_rows) < 2 or args.val_ratio <= 0 else max(1, int(round(len(episodes_rows) * args.val_ratio)))
+    )
     val_idx = set(order[:val_n])
 
     train_rows, val_rows = [], []
