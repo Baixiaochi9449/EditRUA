@@ -11,10 +11,12 @@
     main { width: min(100% - 32px, 800px); margin: clamp(20px,6vh,52px) auto; text-align: center; }
     h1 { font-size: clamp(24px,5vw,32px); line-height: 1.25; margin: 0 0 1.2rem; }
     .groups { display: grid; gap: 1.5rem; }
-    @media (min-width: 700px) { .groups { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 760px) { .groups { grid-template-columns: repeat(3, 1fr); } }
+    section { scroll-margin-top: 6rem; }
+    #group-3 h2 { color: #14734f; }
     h2 { font-size: 1.2rem; margin: 0; }
     p { margin: .35rem 0; color: #52606c; }
-    img { display: block; width: min(100%, 350px); height: auto; margin: 0 auto; }
+    img { display: block; width: min(100%, 244px); height: auto; margin: 0 auto; }
     footer { margin-top: 1.2rem; }
     a { color: #315b78; text-underline-offset: .2em; }
   </style>
@@ -23,14 +25,19 @@
   <main>
     <h1>Fast-RUA 微信交流群</h1>
     <div class="groups">
+      <section id="group-3">
+        <h2>三群 · 扫码加入</h2>
+        <p>请用微信扫码或长按识别。</p>
+        <a href="./group-3.jpg?v=f6ad47c1"><img src="./group-3.jpg?v=f6ad47c1" alt="Fast-RUA 交流群（三群）入群二维码，点击查看原图" width="966" height="1539"></a>
+      </section>
       <section id="group-2">
-        <h2>二群 · 扫码加入</h2>
-        <p>请用微信扫一扫，或在微信内长按识别二维码。</p>
-        <img src="./group.jpg?v=aacf0ec3" alt="Fast-RUA 交流群 2 的微信二维码" width="1080" height="1596">
+        <h2>二群 · 仅限邀请</h2>
+        <p>已超 200 人，须由群成员邀请。</p>
+        <img src="./group.jpg?v=aacf0ec3" alt="Fast-RUA 交流群（二群）的微信二维码，仅限邀请" width="1080" height="1596">
       </section>
       <section id="group-1">
         <h2>一群 · 仅限邀请</h2>
-        <p>如需加入一群，请现有群成员邀请你。</p>
+        <p>已超 200 人，须由群成员邀请。</p>
         <img src="./group-1.jpg?v=1cd5161a" alt="Fast-RUA 交流群（一群）的微信二维码，仅限邀请" width="1080" height="1596">
       </section>
     </div>
