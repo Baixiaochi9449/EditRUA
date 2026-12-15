@@ -12,7 +12,8 @@ Trains **Qwen3.8-27B** (and smaller **Qwen3.5-4B / Qwen3.5-9B** scaling backbone
 - `scripts/run_sft_qwen27b.sh`: Single-node / multi-node `torchrun` launcher for **Qwen3.8-27B** (`mb=1, ga=2, gbs=64`).
 - `scripts/run_sft_qwen35.sh`: Multi-node `torchrun` launcher for **Qwen3.5-4B** (`2x8 GPUs, mb=4, ga=1, gbs=64`) and **Qwen3.5-9B** (`4x8 GPUs, mb=2, ga=1, gbs=64`).
 - `scripts/export_episodes_to_sft.py`: Unified exporter converting collected `rua_harness` episode records (LIBERO, RoboCasa, RoboTwin 2.0, RoboDojo, RoboLab) into `train.jsonl`, `val.jsonl`, and deduplicated `images/`.
-- `scripts/prepare_action_dataset.py`: Dataset validation and length-index (`train.index.jsonl`) builder.
+- `action_index.py`: Validate newly exported training decisions and build `train.index.jsonl` with the training processor.
+- `scripts/prepare_action_dataset.py`: Split an exact copy of a reference dataset by ID and reuse its verified lengths.
 
 ## Paper-Aligned Training Defaults
 - `teacher-sample-percent=50` (50% robot-use decisions, 50% thinking-mode VQA teacher responses)
@@ -91,11 +92,15 @@ python3 sft/scripts/export_episodes_to_sft.py \
   --output-dir ./datasets/my_action_sft \
   --val-ratio 0.05
 
-# 2. Build the Qwen3.8-27B token length index (train.index.jsonl)
-python3 sft/scripts/prepare_action_dataset.py \
+# 2. Build train.index.jsonl from the repository root (CPU, no model weights needed)
+python3 -m sft.action_index \
   --data-dir ./datasets/my_action_sft \
   --model /path/to/Qwen3.8-27B
 ```
+
+Use the same local processor as training (`--reference-processor` when set) and the same `--max-length`
+(default 139264). The indexer checks every training row with `Decisions`. It publishes the file with a hard link
+in the data directory so a failed run leaves no partial index and a second run cannot overwrite the first.
 
 ## Released SFT Datasets
 
