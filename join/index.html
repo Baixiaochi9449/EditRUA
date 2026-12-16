@@ -8,15 +8,16 @@
     :root { color-scheme: light; font: 16px/1.6 system-ui, sans-serif; color: #162939; background: #fdfdfc; }
     * { box-sizing: border-box; }
     body { margin: 0; }
-    main { width: min(100% - 32px, 800px); margin: clamp(20px,6vh,52px) auto; text-align: center; }
+    main { width: min(100% - 32px, 1000px); margin: clamp(20px,6vh,52px) auto; text-align: center; }
     h1 { font-size: clamp(24px,5vw,32px); line-height: 1.25; margin: 0 0 1.2rem; }
     .groups { display: grid; gap: 1.5rem; }
-    @media (min-width: 760px) { .groups { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 540px) { .groups { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 800px) { .groups { grid-template-columns: repeat(4, 1fr); gap: 1rem; } }
     section { scroll-margin-top: 6rem; }
-    #group-3 h2 { color: #14734f; }
+    #group-4 h2 { color: #14734f; }
     h2 { font-size: 1.2rem; margin: 0; }
     p { margin: .35rem 0; color: #52606c; }
-    img { display: block; width: min(100%, 244px); height: auto; margin: 0 auto; }
+    img { display: block; width: min(100%, 220px); height: auto; margin: 0 auto; }
     footer { margin-top: 1.2rem; }
     a { color: #315b78; text-underline-offset: .2em; }
   </style>
@@ -25,10 +26,15 @@
   <main>
     <h1>Fast-RUA 微信交流群</h1>
     <div class="groups">
+      <section id="group-4">
+        <h2>四群 · 扫码加入</h2>
+        <p>可以扫码加入四群交流提问。</p>
+        <a href="./group-4.jpg?v=12077c0d"><img src="./group-4.jpg?v=12077c0d" alt="Fast-RUA 交流群（四群）入群二维码，点击查看原图" width="966" height="1539"></a>
+      </section>
       <section id="group-3">
-        <h2>三群 · 扫码加入</h2>
-        <p>请用微信扫码或长按识别。</p>
-        <a href="./group-3.jpg?v=f6ad47c1"><img src="./group-3.jpg?v=f6ad47c1" alt="Fast-RUA 交流群（三群）入群二维码，点击查看原图" width="966" height="1539"></a>
+        <h2>三群 · 仅限邀请</h2>
+        <p>已超 200 人，须由群成员邀请。</p>
+        <img src="./group-3.jpg?v=f6ad47c1" alt="Fast-RUA 交流群（三群）的微信二维码，仅限邀请" width="966" height="1539">
       </section>
       <section id="group-2">
         <h2>二群 · 仅限邀请</h2>
